@@ -1,0 +1,42 @@
+{
+  "policy_id": "POL-007",
+  "title": "Vendor Onboarding KYC & Security Review",
+  "category": "vendor_onboarding",
+  "workflows": ["vendor_onboarding"],
+  "version": "1.5",
+  "effective_date": "2026-05-01",
+  "owner": "Legal & Security",
+  "summary": "Governs due diligence, SOC 2 security review, W-9/tax collection, and Legal sign-off when onboarding a new external vendor.",
+  "clauses": [
+    {
+      "clause_id": "POL-007.1",
+      "title": "Standard Tax & Compliance Intake",
+      "text": "Every new vendor must submit W-9/tax documentation and pass sanctions screening before activation in the ERP system.",
+      "keywords": ["vendor onboarding", "kyc", "w-9", "tax", "sanctions", "compliance", "new vendor", "erp"],
+      "condition": { "field": "workflow_id", "op": "eq", "value": "vendor_onboarding" },
+      "action": "Require Compliance Intake & Sanctions Verification",
+      "severity": "info",
+      "effects": { "require_steps": ["compliance_intake"] }
+    },
+    {
+      "clause_id": "POL-007.2",
+      "title": "SOC 2 & Data Access Review",
+      "text": "Vendors with 'internal' or 'confidential' data access levels require an InfoSec SOC 2 Type II review before contract signature.",
+      "keywords": ["soc2", "security", "data access", "confidential", "internal", "infosec", "vendor"],
+      "condition": { "field": "data_access_level", "op": "in", "value": ["internal", "confidential", "high"] },
+      "action": "Require InfoSec Security & SOC 2 Assessment (HITL)",
+      "severity": "high",
+      "effects": { "require_steps": ["security_review"] }
+    },
+    {
+      "clause_id": "POL-007.3",
+      "title": "Legal Contract Sign-Off Threshold",
+      "text": "Vendor agreements with annual contract value of $5,000 or more require Legal Counsel contract review and Finance vendor-master approval.",
+      "keywords": ["legal", "contract", "msa", "dpa", "5000", "annual value", "vendor onboarding"],
+      "condition": { "field": "amount", "op": "gte", "value": 5000 },
+      "action": "Require Legal Counsel MSA/DPA Review & Finance Master Setup",
+      "severity": "warning",
+      "effects": { "require_steps": ["legal_review", "finance_vendor_setup"] }
+    }
+  ]
+}

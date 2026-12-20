@@ -1,0 +1,35 @@
+{
+  "policy_id": "POL-003",
+  "title": "Urgent & Expedited Purchase Rules",
+  "category": "urgency",
+  "workflows": ["procurement", "vendor_onboarding"],
+  "version": "1.6",
+  "effective_date": "2026-01-10",
+  "owner": "Operations & Risk",
+  "summary": "Governs expedited handling, tighter SLAs, and leadership visibility for high-urgency or critical requests.",
+  "clauses": [
+    {
+      "clause_id": "POL-003.1",
+      "title": "High-Urgency Expedited SLA",
+      "text": "Requests marked as 'high' or 'critical' urgency receive expedited SLA targets (50% reduction on approval timers, minimum 4h) and trigger an automatic priority alert to the department Slack channel and VP sponsor.",
+      "keywords": ["urgent", "urgency", "high", "critical", "expedited", "asap", "emergency", "sla", "broken laptop", "onboarding"],
+      "condition": { "field": "urgency", "op": "in", "value": ["high", "critical"] },
+      "action": "Expedite approval SLA & send VP priority notification",
+      "severity": "warning",
+      "effects": {
+        "expedite_sla_factor": 0.5,
+        "notify_vp": true
+      }
+    },
+    {
+      "clause_id": "POL-003.2",
+      "title": "Justification Requirement for Critical Spend",
+      "text": "All high or critical urgency purchases exceeding $2,000 must include a documented operational impact statement explaining why standard fulfillment cannot be used.",
+      "keywords": ["justification", "critical", "impact", "urgent", "2000", "audit", "compliance"],
+      "condition": { "field": "urgency_and_amount", "op": "urgent_gt", "value": 2000 },
+      "action": "Verify operational impact justification in audit trail & flag for Finance",
+      "severity": "high",
+      "effects": { "require_justification_audit": true }
+    }
+  ]
+}

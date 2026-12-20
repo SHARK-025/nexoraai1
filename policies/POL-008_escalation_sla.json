@@ -1,0 +1,32 @@
+{
+  "policy_id": "POL-008",
+  "title": "SLA Monitoring & Escalation Standards",
+  "category": "sla",
+  "workflows": ["procurement", "vendor_onboarding"],
+  "version": "1.8",
+  "effective_date": "2026-06-01",
+  "owner": "Business Operations",
+  "summary": "Establishes step SLA breach detection, automated reminders, and delegation rules to eliminate approval bottlenecks.",
+  "clauses": [
+    {
+      "clause_id": "POL-008.1",
+      "title": "Automated SLA Breach Flagging",
+      "text": "Any human approval step remaining open beyond its configured SLA hours is flagged as 'delayed' in the Approver Inbox and triggers an escalation notification to the configured escalation path.",
+      "keywords": ["sla", "breach", "delayed", "escalation", "timeout", "bottleneck", "finance", "reminder"],
+      "condition": { "field": "always", "op": "always", "value": true },
+      "action": "Monitor step timer against SLA and auto-escalate on breach",
+      "severity": "info",
+      "effects": { "sla_monitoring": true }
+    },
+    {
+      "clause_id": "POL-008.2",
+      "title": "Delegate Approver Authorization",
+      "text": "If a step exceeds a 35% historical SLA breach rate, Business Operations should enable delegate approvers or auto-escalation at 75% of SLA window.",
+      "keywords": ["delegate", "approver", "auto-escalation", "35%", "breach rate", "bottleneck", "improvement"],
+      "condition": { "field": "always", "op": "always", "value": true },
+      "action": "Surface bottleneck remediation recommendations in Insights",
+      "severity": "info",
+      "effects": { "bottleneck_insights": true }
+    }
+  ]
+}

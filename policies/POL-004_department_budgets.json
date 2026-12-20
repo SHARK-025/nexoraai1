@@ -1,0 +1,51 @@
+{
+  "policy_id": "POL-004",
+  "title": "Department Quarterly Budget Caps",
+  "category": "budgets",
+  "workflows": ["procurement"],
+  "version": "3.1",
+  "effective_date": "2026-10-01",
+  "owner": "FP&A",
+  "summary": "Enforces quarterly IT & hardware procurement caps per department. Requests exceeding 80% utilization trigger Finance scrutiny.",
+  "department_budgets": {
+    "Engineering": { "cap": 45000, "spent": 36200 },
+    "Design": { "cap": 20000, "spent": 11400 },
+    "Marketing": { "cap": 18000, "spent": 14900 },
+    "Sales": { "cap": 22000, "spent": 12800 },
+    "Finance": { "cap": 15000, "spent": 6200 },
+    "Operations": { "cap": 16000, "spent": 9100 },
+    "HR": { "cap": 12000, "spent": 5400 }
+  },
+  "clauses": [
+    {
+      "clause_id": "POL-004.1",
+      "title": "Budget Utilization Warning (>80%)",
+      "text": "When a department's quarterly spend (including the pending request) exceeds 80% of its allocated budget cap, Finance Controller review is mandatory regardless of purchase tier.",
+      "keywords": ["budget", "cap", "quarterly", "utilization", "80%", "engineering", "marketing", "finance", "overspend"],
+      "condition": { "field": "budget_utilization", "op": "gt", "value": 0.8 },
+      "action": "Require Finance Controller budget sign-off (department >80% cap)",
+      "severity": "high",
+      "effects": { "require_steps": ["finance_approval"] }
+    },
+    {
+      "clause_id": "POL-004.2",
+      "title": "Hard Budget Cap Breach (>100%)",
+      "text": "Requests pushing a department past 100% of its quarterly budget cap are flagged as over-budget and require CFO exception approval before a purchase order is issued.",
+      "keywords": ["budget breach", "over budget", "100%", "cap exceeded", "cfo", "exception"],
+      "condition": { "field": "budget_utilization", "op": "gt", "value": 1.0 },
+      "action": "Flag Over-Budget & require CFO Exception Approval",
+      "severity": "critical",
+      "effects": { "require_steps": ["finance_approval", "executive_approval"] }
+    },
+    {
+      "clause_id": "POL-004.3",
+      "title": "Within Healthy Budget Allocation",
+      "text": "Requests keeping a department below 80% quarterly budget utilization proceed under standard budget reservation checks.",
+      "keywords": ["within budget", "allocation", "reserve budget", "healthy", "cap"],
+      "condition": { "field": "budget_utilization", "op": "lte", "value": 0.8 },
+      "action": "Reserve department budget automatically upon approval",
+      "severity": "info",
+      "effects": { "budget_ok": true }
+    }
+  ]
+}

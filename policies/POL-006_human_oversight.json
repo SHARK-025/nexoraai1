@@ -1,0 +1,32 @@
+{
+  "policy_id": "POL-006",
+  "title": "Human-in-the-Loop Governance Mandate",
+  "category": "governance",
+  "workflows": ["procurement", "vendor_onboarding"],
+  "version": "1.2",
+  "effective_date": "2026-04-01",
+  "owner": "AI Governance Committee",
+  "summary": "Prohibits autonomous approval of financial commitments or sensitive onboarding actions. Explicit human sign-off is mandatory.",
+  "clauses": [
+    {
+      "clause_id": "POL-006.1",
+      "title": "Mandatory Human Sign-Off on Financial Commitments",
+      "text": "No AI workflow agent may auto-approve a financial commitment of $500 or greater. All approval gates must pause in waiting_for_human state until an authorized human clicks Approve or Reject.",
+      "keywords": ["human in the loop", "hitl", "auto approve", "never auto-approve", "financial commitment", "governance", "500", "sensitive"],
+      "condition": { "field": "amount_or_contract", "op": "gte", "value": 500 },
+      "action": "Enforce HITL pause — never auto-approve financial commitments",
+      "severity": "high",
+      "effects": { "enforce_hitl": true }
+    },
+    {
+      "clause_id": "POL-006.2",
+      "title": "Immutable Audit Trail",
+      "text": "Every policy decision, automated tool call, email, purchase order, and human approval decision must be written with a UTC timestamp to the persistent audit log.",
+      "keywords": ["audit", "timestamp", "log", "traceability", "compliance", "decision"],
+      "condition": { "field": "always", "op": "always", "value": true },
+      "action": "Log every state transition & tool execution with UTC timestamp",
+      "severity": "info",
+      "effects": { "audit_required": true }
+    }
+  ]
+}

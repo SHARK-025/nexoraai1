@@ -1,0 +1,22 @@
+# Secrets & local environment
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+
+# Backups & build outputs
+backups/
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store

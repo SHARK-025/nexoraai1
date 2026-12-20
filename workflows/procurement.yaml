@@ -1,0 +1,150 @@
+id: procurement
+name: Laptop Procurement
+description: End-to-end hardware and laptop procurement workflow with automated policy checks, human approvals, and PO generation.
+version: "2.1"
+icon: laptop
+category: Procurement
+example_prompts:
+  - "I need a MacBook Pro 16-inch M4 Max from Apple for $3,899 urgently for Engineering — my current laptop battery died before our product launch. Requester: Maya Lin."
+  - "Need a Dell XPS 15 laptop for $2,150 for Design team onboarding. Standard urgency. Requester: Jordan Patel."
+  - "Can we order a custom workstation from TechBazaar Reseller for $4,600 for Engineering? Urgent ML benchmarking."
+  - "I need a new laptop for Marketing."
+required_fields:
+  - name: item
+    label: Item / Model
+    type: string
+    hint: Specific laptop or hardware item requested
+    follow_up: "Which specific laptop or hardware item do you need?"
+  - name: amount
+    label: Estimated Amount (USD)
+    type: number
+    hint: Total cost in US dollars (numeric)
+    follow_up: "What is the estimated purchase amount in USD?"
+  - name: urgency
+    label: Urgency
+    type: enum
+    values: ["low", "medium", "high", "critical"]
+    hint: low, medium, high, or critical
+    follow_up: "How urgent is this request (low, medium, high, or critical)?"
+  - name: requester
+    label: Requester
+    type: string
+    hint: Full name of the employee requesting the purchase
+    follow_up: "Who is requesting this purchase?"
+  - name: department
+    label: Department
+    type: enum
+    values: ["Engineering", "Design", "Marketing", "Sales", "Finance", "Operations", "HR"]
+    hint: Department budget owner
+    follow_up: "Which department budget should cover this (Engineering, Design, Marketing, Sales, Finance, Operations, or HR)?"
+  - name: justification
+    label: Business Justification
+    type: string
+    hint: Why this purchase is needed
+    follow_up: "Briefly explain the business justification for this purchase."
+optional_fields:
+  - name: vendor
+    label: Vendor
+    type: string
+    default: Apple
+    hint: Supplier or vendor name (e.g., Apple, Dell, Lenovo, HP, CDW)
+steps:
+  - id: intake_validation
+    name: Intake & Budget Check
+    department: Procurement Ops
+    approver: FlowSense Automated Agent
+    type: automated
+    tool: reserve_budget
+    sla_hours: 1
+    escalation_path: Procurement Ops Lead
+    always_include: true
+    description: Validates request completeness and checks department quarterly budget cap utilization.
+    policy_tags: ["budgets", "governance"]
+
+  - id: vendor_check
+    name: Vendor Verification
+    department: Strategic Procurement
+    approver: Procurement Specialist (Auto-Check)
+    type: automated
+    tool: verify_vendor_registry
+    sla_hours: 2
+    escalation_path: Head of Procurement
+    always_include: true
+    description: Verifies requested vendor against the Approved Vendor Registry (POL-002).
+    policy_tags: ["vendors"]
+
+  - id: manager_approval
+    name: Manager Approval
+    department: Requesting Department
+    approver: Department Manager
+    type: human_approval
+    sensitive: true
+    sla_hours: 8
+    escalation_path: Department Director (after 8h)
+    always_include: true
+    description: Direct manager confirms business need and role alignment. Human sign-off mandatory.
+    policy_tags: ["approval_thresholds", "governance", "urgency"]
+
+  - id: it_review
+    name: IT Asset & Security Review
+    department: Information Technology
+    approver: IT Security Lead
+    type: human_approval
+    sensitive: true
+    sla_hours: 12
+    escalation_path: CISO Delegate (after 12h)
+    always_include: false
+    include_when: "amount >= 1000 or department in ['Engineering', 'Design']"
+    tool: security_check
+    description: Confirms approved hardware specs, MDM enrollment readiness, and endpoint encryption.
+    policy_tags: ["security", "approval_thresholds"]
+
+  - id: finance_approval
+    name: Finance Controller Approval
+    department: Finance
+    approver: Finance Controller
+    type: human_approval
+    sensitive: true
+    sla_hours: 24
+    escalation_path: VP Finance (after 24h breach)
+    always_include: false
+    include_when: "amount >= 3000 or budget_utilization > 0.8 or not vendor_approved"
+    description: Validates budget availability, quarterly cap compliance, and PO financial commitment.
+    policy_tags: ["approval_thresholds", "budgets", "governance"]
+
+  - id: executive_approval
+    name: CFO Executive Approval
+    department: Executive Office
+    approver: Chief Financial Officer
+    type: human_approval
+    sensitive: true
+    sla_hours: 36
+    escalation_path: CEO Office (after 36h)
+    always_include: false
+    include_when: "amount >= 10000 or budget_utilization > 1.0"
+    description: Executive sign-off required for CapEx >= $10,000 or hard budget cap breaches.
+    policy_tags: ["approval_thresholds", "budgets"]
+
+  - id: create_po
+    name: Issue Purchase Order
+    department: Procurement Ops
+    approver: FlowSense Automated Agent
+    type: tool_execution
+    tool: create_purchase_order
+    sla_hours: 2
+    escalation_path: Procurement Ops Lead
+    always_include: true
+    description: Generates official PO number and locks approved line items in mock ERP.
+    policy_tags: ["governance"]
+
+  - id: notify_completion
+    name: Notify Requester & Vendor
+    department: Procurement Ops
+    approver: FlowSense Automated Agent
+    type: tool_execution
+    tool: send_email
+    sla_hours: 1
+    escalation_path: IT Helpdesk
+    always_include: true
+    description: Sends confirmation email with PO details and Slack notification to stakeholders.
+    policy_tags: ["urgency", "sla"]

@@ -1,0 +1,57 @@
+{
+  "policy_id": "POL-001",
+  "title": "Procurement Approval Thresholds",
+  "category": "approval_thresholds",
+  "workflows": ["procurement"],
+  "version": "2.4",
+  "effective_date": "2026-01-01",
+  "owner": "Corporate Finance",
+  "summary": "Defines tiered financial approval requirements based on total purchase amount.",
+  "clauses": [
+    {
+      "clause_id": "POL-001.1",
+      "title": "Micro Purchases (Under $1,000)",
+      "text": "Single hardware or accessory purchases below $1,000 require direct Manager Approval only and follow a standard 8-hour SLA.",
+      "keywords": ["under 1000", "small purchase", "threshold", "manager approval", "laptop", "accessory", "amount"],
+      "condition": { "field": "amount", "op": "lt", "value": 1000 },
+      "action": "Require Manager Approval (SLA: 8h)",
+      "severity": "info",
+      "effects": { "require_steps": ["manager_approval"] }
+    },
+    {
+      "clause_id": "POL-001.2",
+      "title": "Standard Equipment ($1,000 to $2,999)",
+      "text": "Purchases between $1,000 and $2,999 require both Manager Approval and IT Asset Review before a purchase order may be issued.",
+      "keywords": ["standard", "laptop", "equipment", "1000", "2999", "manager", "IT review", "threshold"],
+      "condition": { "field": "amount", "op": "between", "value": [1000, 2999.99] },
+      "action": "Require Manager Approval + IT Asset Review",
+      "severity": "warning",
+      "effects": { "require_steps": ["manager_approval", "it_review"] }
+    },
+    {
+      "clause_id": "POL-001.3",
+      "title": "High-Value Purchases ($3,000 to $9,999)",
+      "text": "Purchases between $3,000 and $9,999 require Manager Approval, IT Asset Review, and Finance Controller Approval. Escalation to VP Finance occurs if unapproved after 24 hours.",
+      "keywords": ["high value", "3000", "9999", "finance approval", "controller", "macbook", "workstation", "threshold", "escalation"],
+      "condition": { "field": "amount", "op": "between", "value": [3000, 9999.99] },
+      "action": "Require Finance Controller Approval + escalate to VP Finance after 24h",
+      "severity": "high",
+      "effects": {
+        "require_steps": ["manager_approval", "it_review", "finance_approval"],
+        "add_escalation": "VP Finance (after 24h breach)"
+      }
+    },
+    {
+      "clause_id": "POL-001.4",
+      "title": "Executive Threshold ($10,000 and above)",
+      "text": "Capital expenditures of $10,000 or more require CFO sign-off in addition to Finance Controller and Department Head approval.",
+      "keywords": ["10000", "executive", "cfo", "capital expenditure", "capex", "bulk", "server", "threshold"],
+      "condition": { "field": "amount", "op": "gte", "value": 10000 },
+      "action": "Require CFO Executive Approval in addition to Finance Controller",
+      "severity": "critical",
+      "effects": {
+        "require_steps": ["manager_approval", "it_review", "finance_approval", "executive_approval"]
+      }
+    }
+  ]
+}

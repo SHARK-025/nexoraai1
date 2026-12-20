@@ -1,0 +1,31 @@
+{"ts": "2026-12-20T04:48:16", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "Manjunath Gowda", "text": "Status update sent linking to None."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "Rohan Desai", "text": "Status update sent linking to R001."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T04:48:17", "tool": "notify", "to": "Manjunath Gowda", "text": "Status update sent linking to None."}
+{"ts": "2026-12-20T04:48:29", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "Blacklist exception/re-onboarding requested for Apex IT Traders (R028)."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "Rohan Desai", "text": "Status update sent linking to R001."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "Blacklist exception/re-onboarding requested for Apex IT Traders (R028)."}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "Rohan Desai", "text": "Status update sent linking to R001."}
+{"ts": "2026-12-20T04:48:30", "tool": "email", "to": "Rohan Desai", "subject": "Approved: R001 (New laptop)", "body": "Approved by Ms Fernandes. Reason: Crash verified"}
+{"ts": "2026-12-20T04:48:30", "tool": "notify", "to": "Rohan Desai", "text": "Your request R001 was approved by Ms Fernandes."}
+{"ts": "2026-12-20T04:48:30", "tool": "po", "vendor": "TechNova Systems", "amount": 70000.0, "approved_by": "Divya Bhat", "request_id": "R001"}
+{"ts": "2026-12-20T04:48:30", "tool": "email", "to": "Rohan Desai", "subject": "PO Released: R001", "body": "Mock PO created for TechNova Systems (INR 70,000), authorised by Divya Bhat."}
+{"ts": "2026-12-20T05:23:17", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T05:23:17", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T05:23:18", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "Blacklist exception/re-onboarding requested for Apex IT Traders (R028)."}
+{"ts": "2026-12-20T05:23:18", "tool": "notify", "to": "Rohan Desai", "text": "Status update sent linking to R001."}
+{"ts": "2026-12-20T05:49:30", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "ALERT: Rohan Desai attempted to order from blacklisted vendor Apex IT Traders (R005)."}
+{"ts": "2026-12-20T05:49:31", "tool": "notify", "to": "Rohan Desai", "text": "Answer sent citing P-01: up to \u20b925,000 requires line manager approval."}
+{"ts": "2026-12-20T05:49:31", "tool": "notify", "to": "E14 Manjunath Gowda (Procurement Head)", "text": "Blacklist exception/re-onboarding requested for Apex IT Traders (R028)."}
+{"ts": "2026-12-20T05:49:31", "tool": "notify", "to": "Rohan Desai", "text": "Status update sent linking to R001."}
+{"ts": "2026-12-20T05:50:52", "tool": "email", "to": "Rohan Desai", "subject": "Approved: R001 (New laptop)", "body": "Approved by Ms Fernandes. Reason: Policy checked and approved."}
+{"ts": "2026-12-20T05:50:52", "tool": "notify", "to": "Rohan Desai", "text": "Your request R001 was approved by Ms Fernandes."}
+{"ts": "2026-12-20T05:51:03", "tool": "email", "to": "Rohan Desai", "subject": "Approved: R001 (New laptop)", "body": "Approved by Ms Fernandes. Reason: Policy checked and approved."}
+{"ts": "2026-12-20T05:51:03", "tool": "notify", "to": "Rohan Desai", "text": "Your request R001 was approved by Ms Fernandes."}

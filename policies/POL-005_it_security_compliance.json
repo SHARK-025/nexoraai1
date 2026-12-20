@@ -1,0 +1,22 @@
+{
+  "policy_id": "POL-005",
+  "title": "IT Security & MDM Asset Compliance",
+  "category": "security",
+  "workflows": ["procurement"],
+  "version": "2.0",
+  "effective_date": "2026-03-01",
+  "owner": "Information Security",
+  "summary": "Ensures all corporate computing hardware passes endpoint security, MDM enrollment, and spec verification.",
+  "clauses": [
+    {
+      "clause_id": "POL-005.1",
+      "title": "High-Spec Hardware Security Review",
+      "text": "Any laptop or workstation priced at $2,000 or more, or requested by Engineering/Design, must complete IT Asset Security & MDM Enrollment check prior to procurement fulfillment.",
+      "keywords": ["security", "mdm", "endpoint", "laptop", "macbook", "workstation", "encryption", "engineering", "design", "2000"],
+      "condition": { "field": "item_security_check", "op": "amount_gte_or_tech", "value": 2000 },
+      "action": "Include IT Asset Security & MDM enrollment step",
+      "severity": "info",
+      "effects": { "require_steps": ["it_review"] }
+    }
+  ]
+}

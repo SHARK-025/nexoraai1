@@ -1,0 +1,36 @@
+{
+  "policy_id": "POL-002",
+  "title": "Approved Vendor Registry",
+  "category": "vendors",
+  "workflows": ["procurement", "vendor_onboarding"],
+  "version": "1.9",
+  "effective_date": "2026-02-15",
+  "owner": "Strategic Procurement",
+  "summary": "Mandates purchasing from pre-vetted vendors to ensure warranty coverage, enterprise pricing, and supply-chain security.",
+  "approved_vendors": ["Apple", "Dell", "Lenovo", "HP", "CDW", "B&H", "Microsoft", "Amazon Business"],
+  "clauses": [
+    {
+      "clause_id": "POL-002.1",
+      "title": "Preferred Vendor Fast-Track",
+      "text": "Hardware sourced from approved vendors (Apple, Dell, Lenovo, HP, CDW, B&H, Microsoft, Amazon Business) qualifies for standard procurement verification with zero additional vendor vetting delay.",
+      "keywords": ["approved vendor", "apple", "dell", "lenovo", "hp", "cdw", "preferred", "fast track", "warranty"],
+      "condition": { "field": "vendor", "op": "in_approved_list", "value": ["Apple", "Dell", "Lenovo", "HP", "CDW", "B&H", "Microsoft", "Amazon Business"] },
+      "action": "Vendor verified against preferred registry — fast-track eligible",
+      "severity": "info",
+      "effects": { "vendor_status": "approved" }
+    },
+    {
+      "clause_id": "POL-002.2",
+      "title": "Non-Approved Vendor Exception",
+      "text": "Requests referencing a vendor not on the Approved Vendor Registry trigger a mandatory Procurement Exception Review (+12h SLA) and require a business justification confirming no approved alternative exists.",
+      "keywords": ["non-approved", "unapproved", "vendor", "exception", "third party", "new vendor", "reseller", "marketplace"],
+      "condition": { "field": "vendor", "op": "not_in_approved_list", "value": ["Apple", "Dell", "Lenovo", "HP", "CDW", "B&H", "Microsoft", "Amazon Business"] },
+      "action": "Trigger Vendor Exception Check (+12h SLA) & require Finance review",
+      "severity": "warning",
+      "effects": {
+        "require_steps": ["vendor_check", "finance_approval"],
+        "sla_adjustment": { "step_id": "vendor_check", "delta_hours": 12 }
+      }
+    }
+  ]
+}
